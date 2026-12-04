@@ -9,6 +9,13 @@ import { serverApi } from "@/lib/api/serverApi";
 import { DEFAULT_FILTER } from "@/types/constants";
 import type { PsychologistsResponse } from "@/types/psychologist";
 import CatalogClient from "@/components/CatalogClient/CatalogClient";
+import { buildMetadata } from "@/lib/store/seo";
+
+export const metadata = buildMetadata({
+  title: "Psychologists",
+  path: "/psychologists",
+  noIndex: true,
+});
 
 export default async function Psychologists() {
   const cookieStore = await cookies();

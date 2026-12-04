@@ -1,5 +1,8 @@
+/* =========================================================
+   БАЗОВІ СТИЛІ: Гумова верстка з бургером (320px - 1023px)
+   ========================================================= */
 .header {
-  padding: var(--space-5) 0;
+  padding: clamp(12px, 2.5vw, var(--space-5)) 0;
   border-bottom: 1px solid var(--color-border-bottom);
   margin: 0 auto;
   position: relative;
@@ -16,7 +19,7 @@
 
 .logo {
   flex-shrink: 0;
-  font-size: var(--font-size-medium);
+  font-size: clamp(18px, 2.5vw, var(--font-size-medium));
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing);
   font-weight: var(--font-weight-semibold);
@@ -27,156 +30,258 @@
 .logo span {
   color: var(--color-accent);
   font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-medium);
+  font-size: inherit;
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing);
 }
 
 .listNavigation {
-  display: flex;
-  flex: 1;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  margin-left: 226px;
-  min-width: 0;
-}
-.listNavigationGuest {
-  margin-left: 130px;
+  display: none;
 }
 
-.navGroup,
-.authGroup {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-.navGroup {
-  gap: var(--space-7);
-  margin-right: auto;
-}
-
-.authGroup {
-  flex-shrink: 0;
-  gap: 28px;
-}
-.authGroupGuest {
-  gap: 8px;
-}
-.link {
-  display: block;
-  position: relative;
-  line-height: var(--line-height);
-  letter-spacing: var(--letter-spacing-tight);
-  color: var(--color-text);
-  padding: var(--space-3-4) 0;
-}
-
-.link::after {
-  position: absolute;
-  content: "";
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%) scale(0);
-  border-radius: 100%;
-  width: 8px;
-  height: 8px;
-  background-color: var(--color-accent);
-  opacity: 0;
-  transition:
-    opacity var(--transition-interactive),
-    transform var(--transition-interactive);
-}
-
-.link:hover::after,
-.link:focus-visible::after,
-.link[data-active="true"]::after {
-  opacity: 1;
-  transform: translateX(-50%) scale(1);
-}
-
-.linkLogin,
-.linkRegistretion,
-.linkLogout {
+.burgerBtn {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 48px;
-  white-space: nowrap;
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height);
-  letter-spacing: var(--letter-spacing-tight);
-}
-
-.linkLogin,
-.linkRegistretion {
-  border-radius: var(--radius-log-reg);
-}
-
-.linkLogin {
-  border: 1px solid var(--color-border);
-  width: 124px;
-  color: var(--color-text);
-  transition: border-color var(--transition-interactive);
-}
-
-.linkRegistretion {
-  width: 171px;
-  color: var(--color-main);
-  background: var(--color-accent);
-  transition: background-color var(--transition-interactive);
-}
-
-.linkLogin:hover,
-.linkLogin:focus-visible {
-  border-color: var(--color-accent-hover);
-}
-
-.linkRegistretion:hover,
-.linkRegistretion:focus-visible {
-  background-color: var(--color-accent-hover);
-}
-
-.user {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.avatar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #fc832c;
-}
-
-.userName {
-  font-weight: 500;
-  line-height: 125%;
-  letter-spacing: -0.01em;
-  color: #191a15;
-  white-space: nowrap;
-}
-
-.linkLogout {
-  border: 1px solid rgba(25, 26, 21, 0.2);
-  border-radius: 30px;
-  height: 48px;
-  width: 135px;
+  padding: 6px;
   background-color: transparent;
+  border: none;
   color: var(--color-text);
-  font: inherit;
-  font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition: border-color var(--transition-interactive);
+  transition: color var(--transition-interactive);
 }
 
-.linkLogout:hover,
-.linkLogout:focus-visible {
-  border-color: var(--color-accent-hover);
+.burgerBtn:hover,
+.burgerBtn:focus-visible {
+  color: var(--color-accent);
+}
+
+/* =========================================================
+   ГУМОВИЙ ДЕСКТОП (від 1024px до 1439px): Плавне зростання до макета
+   ========================================================= */
+@media screen and (min-width: 1024px) {
+  .burgerBtn {
+    display: none;
+  }
+
+  .listNavigation {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: clamp(32px, 11vw, 226px);
+    min-width: 0;
+  }
+
+  .listNavigationGuest {
+    margin-left: clamp(32px, 8vw, 130px);
+  }
+
+  .navGroup,
+  .authGroup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .navGroup {
+    gap: clamp(20px, 2.5vw, var(--space-7));
+    margin-right: 24px;
+  }
+
+  .authGroup {
+    flex-shrink: 0;
+    gap: clamp(14px, 2vw, 28px);
+  }
+
+  .authGroupGuest {
+    gap: 8px;
+  }
+
+  .link {
+    display: block;
+    position: relative;
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-text);
+    padding: var(--space-3-4) 0;
+  }
+
+  .link::after {
+    position: absolute;
+    content: "";
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    border-radius: 100%;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-accent);
+    opacity: 0;
+    transition:
+      opacity var(--transition-interactive),
+      transform var(--transition-interactive);
+  }
+
+  .link:hover::after,
+  .link:focus-visible::after,
+  .link[data-active="true"]::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .linkLogin,
+  .linkRegistretion,
+  .linkLogout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: clamp(44px, 3.5vw, 48px);
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .linkLogin,
+  .linkRegistretion {
+    border-radius: var(--radius-log-reg);
+  }
+
+  .linkLogin {
+    border: 1px solid var(--color-border);
+    width: clamp(104px, 9vw, 124px);
+    color: var(--color-text);
+    transition: border-color var(--transition-interactive);
+  }
+
+  .linkRegistretion {
+    width: clamp(140px, 12vw, 171px);
+    color: var(--color-main);
+    background: var(--color-accent);
+    transition: background-color var(--transition-interactive);
+  }
+
+  .linkLogin:hover,
+  .linkLogin:focus-visible {
+    border-color: var(--color-accent-hover);
+  }
+
+  .linkRegistretion:hover,
+  .linkRegistretion:focus-visible {
+    background-color: var(--color-accent-hover);
+  }
+
+  .user {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.2vw, 14px);
+  }
+
+  .avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: clamp(36px, 3vw, 40px);
+    height: clamp(36px, 3vw, 40px);
+    border-radius: 10px;
+    background: #fc832c;
+  }
+
+  .userName {
+    max-width: clamp(100px, 12vw, 180px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    line-height: 125%;
+    letter-spacing: -0.01em;
+    color: #191a15;
+    white-space: nowrap;
+  }
+
+  .linkLogout {
+    border: 1px solid rgba(25, 26, 21, 0.2);
+    border-radius: 30px;
+    height: clamp(44px, 3.5vw, 48px);
+    width: clamp(112px, 10vw, 135px);
+    background-color: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: border-color var(--transition-interactive);
+  }
+
+  .linkLogout:hover,
+  .linkLogout:focus-visible {
+    border-color: var(--color-accent-hover);
+  }
+}
+
+/* =========================================================
+   МАКЕТ FIGMA (від 1440px і вище): 100% ваші оригінальні стилі
+   ========================================================= */
+@media screen and (min-width: 1440px) {
+  .header {
+    padding: var(--space-5) 0;
+  }
+
+  .logo {
+    font-size: var(--font-size-medium);
+  }
+
+  .logo span {
+    font-size: var(--font-size-medium);
+  }
+
+  .listNavigation {
+    margin-left: 226px;
+  }
+
+  .listNavigationGuest {
+    margin-left: 130px;
+  }
+
+  .navGroup {
+    gap: var(--space-7);
+    margin-right: auto;
+  }
+
+  .authGroup {
+    gap: 28px;
+  }
+
+  .linkLogin,
+  .linkRegistretion,
+  .linkLogout {
+    height: 48px;
+  }
+
+  .linkLogin {
+    width: 124px;
+  }
+
+  .linkRegistretion {
+    width: 171px;
+  }
+
+  .user {
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .userName {
+    max-width: none;
+    overflow: visible;
+  }
+
+  .linkLogout {
+    width: 135px;
+  }
 }

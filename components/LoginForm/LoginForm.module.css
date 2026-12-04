@@ -1,26 +1,31 @@
+/* =========================================================
+   БАЗОВІ СТИЛІ: Мобільні пристрої (від 320px до 767px)
+   ========================================================= */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  width: 100%;
 }
 
-/* .field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-} */
+.field {
+  position: relative;
+  width: 100%;
+}
 
 .input {
   border: 1px solid rgba(25, 26, 21, 0.1);
   border-radius: 12px;
-  height: 52px;
-  padding: 16px 18px;
+  height: 48px;
+  padding: 14px 16px;
   width: 100%;
+  font-size: 14px;
   line-height: 125%;
   background-color: transparent;
   color: #191a15;
   cursor: text;
 }
+
 .input::placeholder {
   line-height: 125%;
   color: #191a15;
@@ -34,39 +39,41 @@
 .error {
   position: absolute;
   top: calc(100% + 2px);
-  left: 18px;
+  left: 14px;
+  right: 14px;
   margin: 0;
-  font-size: 12px;
-  line-height: 14px;
+  font-size: 11px;
+  line-height: 12px;
   color: #d93025;
 }
 
 .button {
   width: 100%;
-  margin-top: 12px;
-  height: 52px;
-  padding: 16px;
+  margin-top: 10px;
+  height: 48px;
+  padding: 14px;
   border: none;
   border-radius: 30px;
   background: #fc832c;
   color: #fff;
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition-interactive);
 }
+
 .button:hover,
 .button:focus-visible {
   background-color: var(--color-accent-hover);
 }
+
 .button:disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }
-.field {
-  position: relative;
-}
+
 .passwordInput {
-  padding-right: 52px;
+  padding-right: 48px;
 }
 
 .passwordInput::-ms-reveal {
@@ -76,7 +83,7 @@
 .eyeButton {
   position: absolute;
   top: 50%;
-  right: 18px;
+  right: 16px;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
@@ -102,17 +109,58 @@
   display: flex;
   flex-direction: column;
 }
+
 .submitWrap .error {
   left: 0;
   right: 0;
   text-align: center;
 }
+
 .inputError,
 .inputError:focus {
   border-color: #d93025;
 }
+
 .input:-webkit-autofill,
 .input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px #fbfbfb inset;
   -webkit-text-fill-color: #191a15;
+}
+
+/* =========================================================
+   ПЛАНШЕТИ ТА ДЕСКТОПИ (від 768px і вище, включно з 1440px+): 
+   100% ваші оригінальні стилі
+   ========================================================= */
+@media screen and (min-width: 768px) {
+  .form {
+    gap: 18px;
+  }
+
+  .input {
+    height: 52px;
+    padding: 16px 18px;
+    font-size: 16px;
+  }
+
+  .error {
+    left: 18px;
+    right: auto;
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .button {
+    margin-top: 12px;
+    height: 52px;
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  .passwordInput {
+    padding-right: 52px;
+  }
+
+  .eyeButton {
+    right: 18px;
+  }
 }

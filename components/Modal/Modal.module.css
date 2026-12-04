@@ -1,31 +1,34 @@
 .backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0; /* Краще за top: 0; left: 0; width: 100vw — завжди накриває 100% вікна без зсувів */
   z-index: 9999;
-  width: 100vw;
-  height: 100vh;
   background-color: rgba(25, 26, 21, 0.6);
   display: flex;
-  margin-block: auto;
   justify-content: center;
   align-items: center;
-  /* overflow-y: auto; */
+  padding: 16px; /* Відступи від країв екрана на мобільних (320px+) */
+  overflow-y: auto; /* Дозволяє прокручувати високі модалки (наприклад, форму запису), якщо екран низький */
 }
+
 .modal {
   position: relative;
-  max-width: 565px;
-
+  /* Гумова ширина: 100% доступного місця, але не більше var(--modal-width, 565px) */
+  width: 100%;
+  max-width: var(--modal-width, 565px);
   border-radius: 30px;
   background-color: #fbfbfb;
-  padding: 64px;
+  /* Гумові відступи: 40px 24px на 320px -> 64px на десктопі */
+  padding: clamp(40px, 6vw, 64px) clamp(24px, 6vw, 64px);
   margin: auto;
 }
+
 .closeButton {
   position: absolute;
   top: 20px;
   right: 20px;
   background-color: transparent;
+  border: none;
+  cursor: pointer;
   width: 32px;
   height: 32px;
   display: flex;
@@ -33,11 +36,13 @@
   justify-content: center;
   padding: 0;
 }
+
 .icon {
   fill: none;
   stroke-width: 2.5px;
   stroke: #191a15;
 }
+
 .closeButton:hover .icon,
 .closeButton:focus-visible .icon {
   stroke: var(--color-accent-hover);
@@ -47,20 +52,3 @@
 .closeButton:disabled {
   opacity: 0.3;
 }
-
-/* @media screen and (min-width: 768px) {
-  .modal {
-    width: 704px;
-    max-width: 704px;
-    min-height: 530px;
-    padding: var(--space-9) var(--space-6);
-  }
-}
-@media screen and (min-width: 1440px) {
-  .modal {
-    padding: var(--space-9);
-    width: 768px;
-    max-width: 768px;
-    min-height: 553px;
-  }
-} */

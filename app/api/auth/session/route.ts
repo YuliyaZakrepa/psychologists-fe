@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { isAxiosError } from "axios";
 import { serverApi } from "@/lib/api/serverApi";
 
 export async function GET() {
@@ -23,11 +24,19 @@ export async function GET() {
       const setCookie = apiRes.headers["set-cookie"];
       if (setCookie) {
         for (const cookie of setCookie) {
-          response.headers.append("set-cookie", cookie);
+          response.headers.append(
+            "set-cookie",
+            cookie.replace(/;\s*Domain=[^;]+/i, "")
+          );
         }
       }
       return response;
-    } catch {
+    } catch (error) {
+      console.error(
+        "refresh failed",
+        isAxiosError(error) ? error.response?.status : error,
+        isAxiosError(error) ? error.response?.data : null
+      );
       return NextResponse.json({ success: false });
     }
   }

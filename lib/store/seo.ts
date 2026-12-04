@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 
-export const SITE_NAME = "TravelTrucks";
+export const SITE_NAME = "Psychologists";
 
-export const SITE_TITLE = "Campers of your dreams";
+export const SITE_TITLE = "Psychologists | Find and Book a Psychologist Online";
 
 export const SITE_DESCRIPTION =
-  "Browse campers and motorhomes for sale in Ukraine. Find a camper van with kitchen, AC and automatic transmission.";
+  "Find a qualified psychologist in Ukraine. Browse specialists, read about their experience and approach, and book an online or in-person appointment in a few clicks.";
 
 const getAppUrl = (): string => {
   if (process.env.NEXT_PUBLIC_APP_URL) {
@@ -26,9 +26,10 @@ export const SITE_IMAGE = [
     url: "/og-image.jpg",
     width: 1200,
     height: 630,
-    alt: "TravelTrucks",
+    alt: "Psychologists: find and book a session with a psychologist",
   },
 ];
+
 type SeoImage = {
   url: string;
   width?: number;
@@ -42,13 +43,16 @@ type BuildMetadataParams = {
   path: string;
   images?: SeoImage[];
   absoluteTitle?: boolean;
+  noIndex?: boolean;
 };
+
 export function buildMetadata({
   title,
   description = SITE_DESCRIPTION,
   path,
   images = SITE_IMAGE,
   absoluteTitle = false,
+  noIndex = false,
 }: BuildMetadataParams): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
 
@@ -56,6 +60,7 @@ export function buildMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
+    ...(noIndex && { robots: { index: false, follow: false } }),
     openGraph: {
       title: fullTitle,
       description,

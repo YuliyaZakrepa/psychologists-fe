@@ -1,12 +1,10 @@
-.emptyStateWrapper {
+/* .emptyStateWrapper {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   padding: 0 200px 161px;
   background-color: transparent;
-
   text-align: center;
   width: 888px;
   height: 840px;
@@ -54,4 +52,163 @@
 .emptyStateWrapper .clearButton:focus-visible {
   border-color: #f37113;
   background-color: #fff;
+} */
+
+/* =========================================================
+   БАЗОВІ СТИЛІ: Гумова верстка для мобільних (320px - 767px)
+   ========================================================= */
+.emptyStateWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 400px;
+  padding: 48px 16px 64px;
+  background-color: transparent;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.title {
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-semibold);
+  font-size: clamp(20px, 4.5vw, var(--font-size-description));
+  line-height: var(--line-height-text);
+  text-align: center;
+  color: rgba(25, 26, 21, 0.5);
+}
+
+.text {
+  width: 100%;
+  max-width: 420px;
+  font-weight: var(--font-weight-medium);
+  font-size: clamp(14px, 2.5vw, 16px);
+  line-height: var(--line-height-button);
+  text-align: center;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.emptyStateWrapper .clearButton,
+.emptyStateWrapper .viewAllButton {
+  width: 100%;
+  max-width: 240px;
+}
+
+.emptyStateWrapper .clearButton {
+  color: rgba(25, 26, 21, 0.5);
+  align-items: center;
+  gap: var(--space-1);
+  background-color: #fff;
+  border: 1px solid rgba(25, 26, 21, 0.1);
+  transition: border-color var(--transition-interactive);
+}
+
+.emptyStateWrapper .clearButton:hover,
+.emptyStateWrapper .clearButton:focus-visible {
+  border-color: #f37113;
+  background-color: #fff;
+}
+
+/* =========================================================
+   ПЛАНШЕТИ ТА НОУТБУКИ (від 768px до 1439px)
+   ========================================================= */
+@media screen and (min-width: 768px) {
+  .emptyStateWrapper {
+    min-height: 540px;
+    padding: 60px 32px 100px;
+  }
+
+  .title {
+    font-size: var(--font-size-description);
+  }
+
+  .text {
+    font-size: 16px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: 43px;
+  }
+
+  .emptyStateWrapper .clearButton,
+  .emptyStateWrapper .viewAllButton {
+    width: 192px;
+    max-width: none;
+  }
+}
+
+/* =========================================================
+   МАКЕТ FIGMA (від 1440px і вище): 100% ваші оригінальні стилі
+   ========================================================= */
+@media screen and (min-width: 1440px) {
+  .emptyStateWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 200px 161px;
+    background-color: transparent;
+    text-align: center;
+    width: 888px;
+    height: 840px;
+    min-height: auto;
+    margin: 0 auto;
+  }
+
+  .title {
+    margin-bottom: var(--space-4);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-description);
+    line-height: var(--line-height-text);
+    text-align: center;
+    color: rgba(25, 26, 21, 0.5);
+  }
+
+  .text {
+    max-width: 420px;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-button);
+    text-align: center;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: 43px;
+  }
+
+  .emptyStateWrapper .clearButton,
+  .emptyStateWrapper .viewAllButton {
+    width: 192px;
+  }
+
+  .emptyStateWrapper .clearButton {
+    color: rgba(25, 26, 21, 0.5);
+    align-items: center;
+    gap: var(--space-1);
+    background-color: #fff;
+    border: 1px solid rgba(25, 26, 21, 0.1);
+    transition: border-color var(--transition-interactive);
+  }
+
+  .emptyStateWrapper .clearButton:hover,
+  .emptyStateWrapper .clearButton:focus-visible {
+    border-color: #f37113;
+    background-color: #fff;
+  }
 }

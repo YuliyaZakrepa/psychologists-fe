@@ -1,0 +1,260 @@
+/* =========================================================
+   БАЗОВІ СТИЛІ: Гумова верстка для мобільних (320px - 767px)
+   ========================================================= */
+.wrapper {
+  border-radius: 24px;
+  background: #fbfbfb;
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.list .psychologistCard {
+  --card-padding: 0;
+  padding: 0;
+  margin-top: 0;
+}
+
+/* Ховаємо посилання "Read more" на детальній сторінці */
+.psychologistCard a[href^="/psychologists/"] {
+  display: none;
+}
+
+/* Розгортаємо опис (.about) повністю навіть на 320px */
+.psychologistCard p[class*="about"] {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  margin-bottom: 0;
+}
+
+.reviews {
+  margin-top: clamp(20px, 3.5vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.5vw, 25px);
+  margin-bottom: clamp(24px, 4vw, 40px);
+  max-height: clamp(120px, 22vw, 220px);
+  overflow-y: auto;
+  padding-right: clamp(8px, 1.5vw, 12px);
+}
+
+.reviews > li {
+  flex-shrink: 0;
+}
+
+.reviews::-webkit-scrollbar {
+  width: 4px;
+}
+
+.reviews::-webkit-scrollbar-track {
+  background: rgba(25, 26, 21, 0.05);
+  border-radius: 4px;
+}
+
+.reviews::-webkit-scrollbar-thumb {
+  background: var(--color-border-bottom);
+  border-radius: 4px;
+}
+
+.reviews::-webkit-scrollbar-thumb:hover {
+  background: rgba(252, 131, 44, 0.5);
+}
+
+.mainContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 12px);
+}
+
+/* Прибираємо коло з буквою на вузьких екранах (320px - 767px) */
+.letter {
+  display: none;
+}
+
+.reviewerInfo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.nameReviewer {
+  font-weight: 500;
+  font-size: clamp(14px, 2.2vw, 16px);
+  line-height: 125%;
+  color: #191a15;
+}
+
+.rating {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(4px, 1vw, 8px);
+  font-weight: 500;
+  font-size: clamp(13px, 2vw, 14px);
+  line-height: 129%;
+  color: #191a15;
+}
+
+.star {
+  width: clamp(14px, 2vw, 16px);
+  height: clamp(14px, 2vw, 16px);
+  fill: #ffc531;
+}
+
+.reviewComment {
+  font-size: clamp(13px, 2vw, 16px);
+  line-height: 135%;
+  color: rgba(25, 26, 21, 0.5);
+  margin-top: clamp(8px, 1.8vw, 16px);
+}
+
+.contactFormBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 227px;
+  height: 48px;
+  font-weight: 500;
+  line-height: 125%;
+  letter-spacing: -0.01em;
+  color: #fbfbfb;
+  --width-button: 100%;
+}
+
+.contactFormModal {
+  --modal-width: 600px;
+}
+
+/* =========================================================
+   ГУМОВИЙ ПЛАНШЕТ ТА НОУТБУК (від 768px до 1439px)
+   ========================================================= */
+@media screen and (min-width: 768px) {
+  .letter {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    width: clamp(38px, 4vw, 44px);
+    height: clamp(38px, 4vw, 44px);
+    background: rgba(252, 131, 44, 0.2);
+    font-weight: 500;
+    font-size: clamp(18px, 2vw, 20px);
+    line-height: 100%;
+    color: #fc832c;
+  }
+
+  .reviewerInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: auto;
+    gap: 4px;
+  }
+
+  .reviewComment {
+    line-height: 125%;
+  }
+
+  .contactFormBtn {
+    --width-button: 227px;
+    width: 227px;
+    margin-left: 0;
+  }
+}
+
+/* =========================================================
+   МАКЕТ FIGMA (від 1440px і вище): 100% ваші оригінальні стилі
+   ========================================================= */
+@media screen and (min-width: 1440px) {
+  .wrapper {
+    border-radius: 24px;
+    background: #fbfbfb;
+    padding: 24px;
+  }
+
+  .reviews {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 40px;
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  .mainContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .letter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 100px;
+    width: 44px;
+    height: 44px;
+    background: rgba(252, 131, 44, 0.2);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    color: #fc832c;
+  }
+
+  .reviewerInfo {
+    display: block;
+  }
+
+  .rating {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 129%;
+    color: #191a15;
+  }
+
+  .nameReviewer {
+    font-weight: 500;
+    line-height: 125%;
+    color: #191a15;
+  }
+
+  .reviewComment {
+    line-height: 125%;
+    color: rgba(25, 26, 21, 0.5);
+    margin-top: 16px;
+  }
+
+  .contactFormBtn {
+    margin: 0;
+    font-weight: 500;
+    line-height: 125%;
+    letter-spacing: -0.01em;
+    color: #fbfbfb;
+    --width-button: 227px;
+    height: 48px;
+  }
+
+  .list .psychologistCard {
+    --card-padding: 0;
+    margin-top: 0;
+  }
+
+  .psychologistCard a[href^="/psychologists/"] {
+    display: none;
+  }
+
+  .contactFormModal {
+    --modal-width: 600px;
+  }
+}

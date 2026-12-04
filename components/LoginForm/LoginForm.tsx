@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { isAxiosError } from "axios";
-import toast from "react-hot-toast";
+
 import { loginUser } from "@/lib/api/auth";
 import type { LoginRequest } from "@/types/auth";
 import { useAuthStore } from "@/lib/store/authStore";

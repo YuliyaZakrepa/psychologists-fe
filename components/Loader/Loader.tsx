@@ -1,19 +1,18 @@
-import { Oval } from 'react-loader-spinner';
+import { Oval } from "react-loader-spinner";
 
-import css from './Loader.module.css';
+import css from "./Loader.module.css";
 
 export default function Loader() {
   return (
     <div className={css.wrapper}>
       <Oval
         visible
-        height={72}
-        width={72}
-        color="var(--color-green-hover)"
-        secondaryColor="var(--color-inputs)"
+        height={48}
+        width={48}
+        color="var(--color-accent)"
+        secondaryColor="var(--color-text-main)"
         strokeWidth={4}
         ariaLabel="loading"
-        
       />
     </div>
   );

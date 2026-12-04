@@ -5,6 +5,8 @@ import {
   PsychologistsQueryParams,
 } from "@/types/psychologist";
 
+import { serverApi } from "./serverApi";
+
 export async function getAllPsychologists(
   params?: PsychologistsQueryParams
 ): Promise<PsychologistsResponse> {
@@ -22,3 +24,12 @@ export async function getPsychologistById(
   );
   return data;
 }
+
+export const getPsychologistByIdServer = async (
+  id: string
+): Promise<PsychologistByIdResponse> => {
+  const { data } = await serverApi.get<PsychologistByIdResponse>(
+    `/psychologists/${id}`
+  );
+  return data;
+};

@@ -6,7 +6,7 @@ import { useState } from "react";
 import ContactForm from "../ContactForm/ContactForm";
 import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
-import css from "./PsychologistDetailsClient.module.css";
+import css from "./PsychologistDetailsCard.module.css";
 import Icon from "../Icon/Icon";
 import PsychologistCard from "../PsychologistCard/PsychologistCard";
 import Button from "../Button/Button";
@@ -93,7 +93,7 @@ export default function PsychologistDetailsClient() {
               Make an appointment
             </Button>
             {isModalOpen && (
-              <Modal onClose={modalClose}>
+              <Modal onClose={modalClose} className={css.contactFormModal}>
                 <ContactForm
                   psychologist={psychologist}
                   onSuccess={modalClose}

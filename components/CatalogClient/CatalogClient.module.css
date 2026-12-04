@@ -2,16 +2,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32 px;
-  /* position: relative; */
 }
-/* .catalog {
-  gap: 64px;
-} */
 .list {
   display: flex;
   flex-direction: column;
   gap: 32px;
+  margin-top: 32px;
 }
 .errorText {
   position: absolute;
@@ -32,11 +28,11 @@
   align-items: center;
 }
 .loaderWrapper {
-  background-color: var(--color-white);
   padding: var(--space-8) var(--space-loader);
   border-radius: var(--space-4);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   width: 543px;
   height: 296px;
@@ -44,6 +40,7 @@
 .loaderWrapper span {
   display: inline-block;
   margin-bottom: var(--space-4);
+  color: var(--color-text-main);
   margin-top: var(--space-6);
   font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-description);
@@ -55,6 +52,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-button);
   text-align: center;
+  color: var(--color-text-main);
 }
 .catalog .loadMoreBtn {
   font-weight: 500;

@@ -8,20 +8,18 @@ import { useAuthStore } from "@/lib/store/authStore";
 import Icon from "@/components/Icon/Icon";
 import type { Psychologist } from "@/types/psychologist";
 import css from "./PsychologistCard.module.css";
-import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  getFavoriteIds,
+  removeFavorite,
+  addFavorite,
+} from "@/lib/api/favorites";
 
 interface PsychologistCardProps {
   psychologist: Psychologist;
   className?: string;
   children?: React.ReactNode;
 }
-const readIds = (storageKey: string): string[] => {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-  } catch {
-    return [];
-  }
-};
 
 export default function PsychologistCard({
   psychologist,
@@ -42,24 +40,51 @@ export default function PsychologistCard({
   } = psychologist;
 
   const user = useAuthStore((s) => s.user);
-  const key = user ? `favorites_${user.id}` : null;
+  const queryClient = useQueryClient();
+  const sid = String(id);
 
-  const [isFavorite, setIsFavorite] = useState(() =>
-    key ? readIds(key).includes(id) : false
-  );
+  const { data: favoriteIds = [] } = useQuery({
+    queryKey: ["favorite-ids"],
+    queryFn: getFavoriteIds,
+    enabled: !!user,
+  });
+
+  const isFavorite = !!user && favoriteIds.includes(sid);
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => (isFavorite ? removeFavorite(sid) : addFavorite(sid)),
+
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: ["favorite-ids"] });
+      const prev = queryClient.getQueryData<string[]>(["favorite-ids"]) ?? [];
+
+      queryClient.setQueryData<string[]>(
+        ["favorite-ids"],
+        isFavorite ? prev.filter((x) => x !== sid) : [...prev, sid]
+      );
+
+      return { prev };
+    },
+
+    onError: (_error, _vars, ctx) => {
+      queryClient.setQueryData(["favorite-ids"], ctx?.prev ?? []);
+      toast.error("Something went wrong. Please try again");
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["favorite-ids"] });
+      queryClient.invalidateQueries({ queryKey: ["favorites"] });
+    },
+  });
 
   const handleHeartClick = () => {
-    if (!key) {
+    if (!user) {
       toast.error("This feature is available only for authorized users");
       return;
     }
-
-    const ids = readIds(key);
-    const next = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
-
-    localStorage.setItem(key, JSON.stringify(next));
-    setIsFavorite(next.includes(id));
+    mutate();
   };
+
   return (
     <motion.li className={`${css.card} ${className ?? ""}`}>
       <div className={css.avatarWrap}>
@@ -95,6 +120,7 @@ export default function PsychologistCard({
                 isFavorite ? "Remove from favorites" : "Add to favorites"
               }
               aria-pressed={isFavorite}
+              disabled={isPending}
               onClick={handleHeartClick}
             >
               <Icon className={css.icon} name="icon-heart" size={26} />

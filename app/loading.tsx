@@ -10,7 +10,7 @@ export default function Loading() {
         height={48}
         width={48}
         color="var(--color-accent)"
-        secondaryColor="var(--color-surface-accent)"
+        secondaryColor="var(--color-text-main)"
         strokeWidth={4}
         ariaLabel="loading"
       />

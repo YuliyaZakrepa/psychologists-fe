@@ -1,11 +1,10 @@
 .mainSection {
   position: relative;
-  max-width: 100vw;
+  width: 100%;
   margin: 0 auto;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  background-color: #fbfbfb;
+  min-height: calc(100dvh - 75px);
+  display: flex;
+  align-items: center;
   background:
     radial-gradient(
       circle at 100% 100%,
@@ -14,33 +13,36 @@
       rgba(252, 131, 44, 0) 90%
     ),
     #fbfbfb;
-  padding: 78px 0 100px;
+  padding: clamp(40px, 8vw, 80px) 0;
 }
+
 .heroContainer {
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  flex-direction: row;
-  gap: var(--space-hero-container);
+  width: 100%;
 }
 
 .heroTextContainer {
   position: relative;
-  width: 595px;
+  width: 100%;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
 }
 
 .title {
   font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-heading);
+  font-size: clamp(36px, 7vw, var(--font-size-heading));
   line-height: var(--line-height-tight);
   letter-spacing: var(--letter-spacing);
   color: var(--color-text);
   margin-bottom: var(--space-6);
 }
+
 .title span {
   font-style: italic;
   color: var(--color-accent);
@@ -48,12 +50,13 @@
 
 .description {
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-regular);
+  font-size: clamp(16px, 2.2vw, var(--font-size-regular));
   line-height: var(--line-height-text);
   letter-spacing: var(--letter-spacing);
   color: var(--color-text);
   margin-bottom: var(--space-7);
-  width: 510px;
+  width: 100%;
+  max-width: 540px;
 }
 
 .link {
@@ -62,103 +65,198 @@
   align-items: center;
   gap: var(--space-4);
   border-radius: var(--radius-log-reg);
-  width: 235px;
-  height: 60px;
+  width: 100%;
+  max-width: 235px;
+  height: clamp(54px, 6vw, 60px);
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-medium);
+  font-size: clamp(18px, 2.2vw, var(--font-size-medium));
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-tight);
   background: var(--color-accent);
   color: var(--color-main);
   transition: background-color var(--transition-interactive);
 }
+
 .icon {
   width: 14px;
   align-self: center;
   height: 16px;
 }
+
 .link:hover,
 .link:focus-visible {
   background-color: var(--color-accent-hover);
 }
+
 .heroImgContainer {
-  width: 464px;
-  height: 526px;
-  position: relative;
-}
-.heroImage {
-  width: 464px;
-  height: 526px;
-}
-.containerIconQuestion,
-.containerIconCheck,
-.containerIconUsers {
-  position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: none;
 }
 
-.containerIconQuestion {
-  border-radius: var(--radius-small);
-  width: 40px;
-  height: 40px;
-  bottom: var(--space-12);
-  background: var(--color-decor-element);
-  rotate: -15deg;
-  top: 189px;
-  left: -35px;
+@media screen and (min-width: 1200px) {
+  .mainSection {
+    display: flex;
+    align-items: center;
+    max-width: 100vw;
+    min-height: calc(100dvh - 88px);
+    padding: 48px 0 64px;
+  }
+
+  .heroContainer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(32px, 6vw, var(--space-hero-container));
+  }
+
+  .heroTextContainer {
+    width: clamp(520px, 41.5vw, 595px);
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .title {
+    font-size: clamp(68px, 5.5vw, var(--font-size-heading));
+  }
+
+  .description {
+    width: clamp(435px, 35.5vw, 510px);
+    max-width: none;
+    font-size: var(--font-size-regular);
+  }
+  .link {
+    width: 235px;
+    max-width: none;
+    height: 60px;
+    font-size: var(--font-size-medium);
+  }
+
+  .heroImgContainer {
+    display: block;
+    width: 464px;
+    height: 526px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .heroImage {
+    width: 464px;
+    height: 526px;
+  }
+
+  .containerIconQuestion,
+  .containerIconCheck,
+  .containerIconUsers {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .containerIconQuestion {
+    border-radius: var(--radius-small);
+    width: 40px;
+    height: 40px;
+    bottom: var(--space-12);
+    background: var(--color-decor-element);
+    rotate: -15deg;
+    top: 189px;
+    left: clamp(-35px, -2.5vw, -25px);
+  }
+
+  .iconQuestion {
+    width: 10px;
+    height: 17px;
+    rotate: 15deg;
+  }
+
+  .containerIconCheck {
+    border-radius: var(--radius-medium);
+    width: 311px;
+    height: 118px;
+    background-color: var(--color-accent);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-6-7);
+    gap: var(--space-4);
+    left: clamp(-101px, calc(295px - 27.5vw), -35px);
+    top: 333px;
+  }
+  .iconContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius-container);
+    width: 54px;
+    height: 54px;
+    background: #fbfbfb;
+  }
+
+  .textContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--space-3-4);
+    white-space: nowrap;
+    color: var(--color-text-container);
+  }
+
+  .textContainer span {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-description);
+    color: var(--color-main);
+  }
+
+  .containerIconUsers {
+    width: 48px;
+    height: 48px;
+    rotate: 15deg;
+    background: var(--color-element);
+    border-radius: var(--radius-small);
+    left: auto;
+    right: -12px;
+    top: var(--space-7);
+  }
+  .iconUsers {
+    width: 20px;
+    height: 20px;
+  }
 }
 
-.iconQuestion {
-  width: 10px;
-  height: 17px;
-  rotate: 15deg;
-}
-.containerIconCheck {
-  border-radius: var(--radius-medium);
-  width: 311px;
-  height: 118px;
-  background-color: var(--color-accent);
-  flex-direction: row;
-  justify-content: space-between;
-  padding: var(--space-6-7);
-  gap: var(--space-4);
-  left: -101px;
-  top: 333px;
-}
-.iconContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: var(--radius-container);
-  width: 54px;
-  height: 54px;
-  background: #fbfbfb;
-}
-.textContainer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  font-size: var(--space-3-4);
-  white-space: nowrap;
-  color: var(--color-text-container);
-}
-.textContainer span {
-  font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-description);
-  color: var(--color-main);
-}
-.containerIconUsers {
-  width: 48px;
-  height: 48px;
-  rotate: 15deg;
-  background: var(--color-element);
-  border-radius: var(--radius-small);
-  left: 455px;
-  top: var(--space-7);
-}
-.iconUsers {
-  width: 20px;
-  height: 20px;
+@media screen and (min-width: 1440px) {
+  .mainSection {
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+    min-height: auto;
+    overflow: hidden;
+    padding: 78px 0 100px;
+  }
+  .heroContainer {
+    gap: var(--space-hero-container);
+  }
+
+  .heroTextContainer {
+    width: 595px;
+  }
+
+  .title {
+    font-size: var(--font-size-heading);
+  }
+
+  .description {
+    width: 510px;
+  }
+
+  .containerIconQuestion {
+    left: -35px;
+  }
+
+  .containerIconCheck {
+    left: -101px;
+  }
+
+  .containerIconUsers {
+    left: 455px;
+    right: auto;
+  }
 }

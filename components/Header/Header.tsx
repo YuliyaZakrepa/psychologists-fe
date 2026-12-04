@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { logoutUser } from "@/lib/api/auth";
 import { useAuthStore } from "@/lib/store/authStore";
+import Modal from "@/components/Modal/Modal";
+import MobileMenu from "@/components/MobileMenu/MobileMenu";
 import Icon from "../Icon/Icon";
 import css from "./Header.module.css";
 
@@ -11,16 +14,18 @@ export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, isAuthenticated, isLoading, clearUser } = useAuthStore();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     try {
       await logoutUser();
     } finally {
       clearUser();
+      setIsMobileMenuOpen(false);
       router.push("/");
     }
   };
-
+  const closeMenu = () => setIsMobileMenuOpen(false);
   return (
     <header className={css.header}>
       <div className={`container ${css.inner}`}>
@@ -98,7 +103,25 @@ export default function Header() {
             </ul>
           )}
         </nav>
+        <button
+          type="button"
+          className={css.burgerBtn}
+          aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          <Icon
+            name={isMobileMenuOpen ? "icon-close" : "icon-burger"}
+            size={24}
+          />
+        </button>
       </div>
+
+      {isMobileMenuOpen && (
+        <Modal onClose={closeMenu}>
+          <MobileMenu onClose={closeMenu} onLogout={handleLogout} />
+        </Modal>
+      )}
     </header>
   );
 }

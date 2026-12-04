@@ -1,11 +1,15 @@
 "use client";
 import { TIME_SLOTS } from "@/types/constants";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import toast from "react-hot-toast";
+import { createAppointment } from "@/lib/api/appointments";
 import Image from "next/image";
 import Button from "../Button/Button";
 import { Psychologist } from "@/types/psychologist";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { AppointmentFormValues } from "@/types/appointment";
+import TimeSelect from "@/components/TimeSelect/TimeSelect";
+import axios from "axios";
 import * as yup from "yup";
 import css from "./ContactForm.module.css";
 
@@ -32,8 +36,6 @@ const schema = yup.object({
     .required("Comment is required"),
 });
 
-type FormValues = yup.InferType<typeof schema>;
-
 interface ContactFormProps {
   psychologist: Psychologist;
   onSuccess?: () => void;
@@ -47,10 +49,12 @@ export default function ContactForm({
     register,
     handleSubmit,
     reset,
+    control,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
+  } = useForm<AppointmentFormValues>({
     resolver: yupResolver(schema),
-    mode: "onTouched",
+    mode: "onSubmit",
+    reValidateMode: "onChange",
     defaultValues: {
       name: "",
       phone: "+380",
@@ -60,15 +64,20 @@ export default function ContactForm({
     },
   });
 
-  const onSubmit = async (values: FormValues) => {
+  const onSubmit = async (values: AppointmentFormValues) => {
     try {
-      console.log({ psychologistId: psychologist.id, ...values });
+      await createAppointment({ psychologistId: psychologist.id, ...values });
 
       toast.success("Your appointment request has been sent");
       reset();
       onSuccess?.();
-    } catch {
-      toast.error("Something went wrong. Please try again");
+    } catch (error) {
+      const message = axios.isAxiosError(error)
+        ? (error.response?.data?.message ??
+          "Something went wrong. Please try again")
+        : "Something went wrong. Please try again";
+
+      toast.error(message);
     }
   };
 
@@ -89,6 +98,7 @@ export default function ContactForm({
           width={44}
           height={44}
         />
+
         <div>
           <p className={css.doctorLabel}>Your psychologists</p>
           <p className={css.doctorName}>{psychologist.name}</p>
@@ -124,18 +134,18 @@ export default function ContactForm({
           </div>
 
           <div className={css.field}>
-            <select
-              className={css.input}
-              aria-invalid={!!errors.time}
-              {...register("time")}
-            >
-              <option value=""> Meeting time</option>
-              {TIME_SLOTS.map((slot) => (
-                <option key={slot} value={slot}>
-                  {slot}
-                </option>
-              ))}
-            </select>
+            <Controller
+              name="time"
+              control={control}
+              render={({ field }) => (
+                <TimeSelect
+                  value={field.value}
+                  onChange={field.onChange}
+                  options={TIME_SLOTS}
+                  invalid={!!errors.time}
+                />
+              )}
+            />
             {errors.time && <p className={css.error}>{errors.time.message}</p>}
           </div>
         </div>
