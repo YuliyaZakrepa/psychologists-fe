@@ -1,6 +1,3 @@
-/* =========================================================
-   БАЗОВІ СТИЛІ: Гумова верстка для мобільних (320px - 767px)
-   ========================================================= */
 .card {
   position: relative;
   display: grid;
@@ -10,7 +7,7 @@
   width: 100%;
   padding: var(--card-padding, clamp(16px, 3vw, 24px));
   border-radius: 24px;
-  background-color: #fbfbfb;
+  background-color: var(--color-white);
 }
 
 .avatarWrap {
@@ -30,7 +27,7 @@
 .avatar {
   width: 100%;
   height: 100%;
-  border-radius: 15px;
+  border-radius: var(--radius-container);
   object-fit: cover;
 }
 
@@ -40,9 +37,9 @@
   right: clamp(8px, 1.8vw, 12px);
   width: clamp(10px, 2vw, 13px);
   height: clamp(10px, 2vw, 13px);
-  border: 2px solid #fbfbfb;
+  border: 2px solid var(--color-main);
   border-radius: 50%;
-  background-color: #38cd3e;
+  background-color: var(--color-green);
 }
 
 .content {
@@ -62,45 +59,45 @@
   align-items: flex-start;
   gap: clamp(4px, 1vw, 8px);
   margin-bottom: clamp(6px, 1.5vw, 8px);
-  padding-right: 32px;
+  padding-right: var(--space-6-7);
 }
 
 .role {
   margin: 0;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: clamp(13px, 2.2vw, 16px);
   line-height: 1.5;
-  color: #8a8a89;
+  color: var(--color-form-label);
 }
 
 .meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px clamp(10px, 2.2vw, 16px);
-  font-weight: 500;
+  gap: var(--space-1) clamp(10px, 2.2vw, 16px);
+  font-weight: var(--font-weight-medium);
   font-size: clamp(13px, 2.2vw, 16px);
-  line-height: 1.5;
-  color: #191a15;
+  line-height: var(--line-height-button);
+  color: var(--color-text);
 }
 
 .rating {
   display: flex;
   align-items: center;
   gap: clamp(4px, 1vw, 8px);
-  font-weight: 500;
-  color: #191a15;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
 }
 
 .star {
   flex-shrink: 0;
-  fill: #ffc531;
+  fill: var(--color-yellow);
   height: clamp(14px, 2.2vw, 16px);
   width: clamp(14px, 2.2vw, 16px);
 }
 
 .price {
-  color: #38cd3e;
+  color: var(--color-green);
 }
 
 .heart {
@@ -114,7 +111,7 @@
   border: none;
   background-color: transparent;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-interactive);
 }
 
 .heart:hover {
@@ -125,24 +122,24 @@
   width: clamp(22px, 3.5vw, 26px);
   height: clamp(22px, 3.5vw, 26px);
   fill: transparent;
-  stroke: #191a15;
+  stroke: var(--color-text);
   transition:
-    fill 0.2s ease,
-    stroke 0.2s ease;
+    fill var(--transition-interactive),
+    stroke var(--transition-interactive);
 }
 
 .heartActive .icon {
-  fill: #fc832c;
-  stroke: #fc832c;
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
 }
 
 .name {
   grid-column: 2;
   grid-row: 2;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: clamp(17px, 3.5vw, 22px);
-  line-height: 1.2;
-  color: #191a15;
+  line-height: var(--line-height-heading);
+  color: var(--color-text);
   margin-bottom: clamp(16px, 3vw, 24px);
 }
 
@@ -150,7 +147,7 @@
   display: flex;
   flex-wrap: wrap;
   flex-direction: row;
-  gap: 8px;
+  gap: var(--space-2);
   margin-bottom: clamp(16px, 3vw, 24px);
 }
 
@@ -161,25 +158,25 @@
   align-items: center;
   border-radius: 24px;
   padding: clamp(6px, 1.2vw, 8px) clamp(12px, 2.2vw, 16px);
-  background: #f3f3f3;
-  font-weight: 500;
+  background: var(--color-main);
+  font-weight: var(--font-weight-medium);
   font-size: clamp(13px, 2vw, 16px);
-  line-height: 1.5;
-  color: #8a8a89;
+  line-height: var(--line-height-button);
+  color: var(--color-form-label);
 }
 
 .tagLabel span {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: clamp(13px, 2vw, 16px);
-  line-height: 1.5;
-  color: #191a15;
+  line-height: var(--line-height-button);
+  color: var(--color-text);
 }
 
 .about {
   font-size: clamp(14px, 2.2vw, 16px);
-  line-height: 125%;
-  color: rgba(25, 26, 21, 0.5);
-  margin-bottom: 14px;
+  line-height: var(--line-height);
+  color: var(--color-form);
+  margin-bottom: var(--space-3-4);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -187,19 +184,16 @@
 
 .readMore {
   display: inline-block;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: clamp(14px, 2.2vw, 16px);
-  line-height: 150%;
+  line-height: var(--line-height-button);
   text-decoration: underline;
   text-decoration-skip-ink: none;
-  color: #191a15;
+  color: var(--color-text);
   background-color: transparent;
   padding: 0;
 }
 
-/* =========================================================
-   ГУМОВИЙ ПЛАНШЕТ ТА НОУТБУК (від 768px до 1439px)
-   ========================================================= */
 @media screen and (min-width: 768px) {
   .card {
     display: flex;
@@ -214,20 +208,20 @@
     width: clamp(100px, 11vw, 120px);
     height: clamp(100px, 11vw, 120px);
     padding: 10px;
-    border-radius: 30px;
+    border-radius: var(--radius-log-reg);
   }
 
   .avatar {
     width: 100%;
     height: 100%;
-    border-radius: 15px;
+    border-radius: var(--radius-container);
   }
 
   .onlineDot {
     top: 9px;
     right: 14px;
     width: 14px;
-    height: 14px;
+    height: var(--space-3-4);
   }
 
   .content {
@@ -240,25 +234,25 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 8px;
+    gap: var(--space-4);
+    margin-bottom: var(--space-2);
     padding-right: 0;
   }
 
   .role {
-    font-size: 16px;
+    font-size: var(--font-size-regular);
   }
 
   .meta {
-    gap: 16px;
-    font-size: 16px;
+    gap: var(--space-4);
+    font-size: var(--font-size-regular);
   }
 
   .rating {
-    gap: 8px;
-    padding-right: 16px;
-    border-right: 1px solid rgba(25, 26, 21, 0.2);
-    line-height: 150%;
+    gap: var(--space-2);
+    padding-right: var(--space-4);
+    border-right: 1px solid var(--color-border);
+    line-height: var(--line-height-button);
   }
 
   .star {
@@ -268,7 +262,7 @@
 
   .heart {
     position: static;
-    margin-left: 12px;
+    margin-left: var(--radius-small);
   }
 
   .icon {
@@ -279,38 +273,34 @@
   .name {
     font-size: clamp(22px, 2.2vw, 24px);
     line-height: 100%;
-    margin-bottom: 24px;
+    margin-bottom: var(--space-5);
   }
 
   .tags {
-    margin-bottom: 24px;
+    margin-bottom: var(--space-5);
   }
 
   .tagLabel {
     justify-content: center;
-    padding: 8px 16px;
-    font-size: 16px;
-    line-height: 150%;
+    padding: 8px var(--space-4);
+    line-height: var(--line-height-button);
   }
 
   .tagLabel span {
-    font-size: 16px;
-    line-height: 150%;
+    font-size: var(--font-size-regular);
+    line-height: var(--line-height-button);
   }
 
   .about {
-    font-size: 16px;
+    font-size: var(--font-size-regular);
   }
 
   .readMore {
     display: block;
-    font-size: 16px;
+    font-size: var(--font-size-regular);
   }
 }
 
-/* =========================================================
-   ДЕСКТОП (від 1200px і вище): Повний текст опису без обрізання
-   ========================================================= */
 @media screen and (min-width: 1200px) {
   .about {
     white-space: normal;
@@ -319,14 +309,11 @@
   }
 }
 
-/* =========================================================
-   МАКЕТ FIGMA (від 1440px і вище): 100% ваші оригінальні стилі
-   ========================================================= */
 @media screen and (min-width: 1440px) {
   .card {
     display: flex;
     align-items: flex-start;
-    gap: 24px;
+    gap: var(--space-5);
     padding: var(--card-padding, 24px);
     border-radius: 24px;
     background-color: #fbfbfb;

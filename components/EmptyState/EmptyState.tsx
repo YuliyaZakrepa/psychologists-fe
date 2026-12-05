@@ -1,6 +1,6 @@
 import css from "./EmptyState.module.css";
 import Button from "../Button/Button";
-import Icon from "../Icon/Icon";
+
 interface EmptyStateProps {
   onReset: () => void;
 }

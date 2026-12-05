@@ -1,11 +1,16 @@
-/* @import "modern-normalize";
+@import "modern-normalize";
 
 :root {
   --color-main: #fbfbfb;
   --color-text-main: rgba(25, 26, 21, 0.5);
   --color-border-bottom: rgba(25, 26, 21, 0.1);
   --color-border: rgba(25, 26, 21, 0.2);
+  --color-form: rgba(25, 26, 21, 0.5);
+  --color-modal: rgba(25, 26, 21, 0.6);
+  --color-shadow: rgba(0, 0, 0, 0.07);
   --color-text-container: rgba(251, 251, 251, 0.5);
+  --color-filter: rgba(25, 26, 21, 0.3);
+  --color-form-label: #8a8a89;
   --color-accent: #fc832c;
   --color-accent-hover: #f37113;
   --color-text: #191a15;
@@ -13,210 +18,15 @@
   --color-white: #fff;
   --color-element: #fbc75e;
   --color-error: #ec383b;
-
+  --color-yellow: #ffc531;
+  --color-green: #38cd3e;
   --font-family: "Inter", sans-serif;
 
-  --font-size-small: 14px;
-  --font-size-regular: 16px;
-  --font-size-card-title: 26px;
-  --font-size-description: 24px; 
-
-  --font-size-medium: 20px;
-  --font-size-heading: 80px; 
-  --font-size-title: 48px;
-  --font-size-heading-mobile: 32px;
-  --font-size-xs: 12px;
-  --font-size-modal-title: 26px;
-  --font-size-logo: 17px;
-  --font-size-auth-heading: 28px;
-  --font-size-auth-heading-tablet: 44px;
-  --font-size-auth-heading-desktop: 52px;
-  --font-weight-regular: 400; 
-  --font-weight-medium: 500; 
-  --font-weight-semibold: 600; 
-  --font-weight-bold: 700; 
-
-  --line-height-tight: 1.02; 
-  --line-height-title: 1.67;
-  --line-height-button: 1.5;
-  --line-height-text: 1.33; 
-  --line-height-heading: 1.2; 
-  --line-height: 1.25; 
-
-  --radius-small: 10px; 
-  --radius-container: 13px; 
-  --radius-medium: 20px; 
-  --radius-log-reg: 30px; 
-  --radius-large: 200px;
-  --radius-round: 100px;
-
-  --space-1: 4px;
-  --space-2: 8px; 
-  --space-2-5: 10px; 
-  --space-3: 12px;
-  --space-3-4: 14px; 
-  --space-4: 16px; 
-  --space-1-5: 18px; 
-  --space-5: 24px; 
-  --space-6: 20px;
-  --space-6-7: 32px;
-  --space-7: 40px; 
-  --space-8: 48px;
-  --space-9: 46px;
-  --space-10: 64px;
-  --space-11: 52px;
-
-  --space-12: 185px;
-  --space-header: 130px; 
-  --space-header-nav: 345px;
-  --space-loader: 96px;
-  --space-hero-container: 125px;
-  --space-container-desktop: 128px;
-  --letter-spacing-tight: -0.01em; 
-  --letter-spacing: -0.02em;
-
-  --radius-button: 8px;
-  --transition-duration-interactive: 250ms;
-  --transition-duration-fast: 150ms;
-  --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-interactive: var(--transition-duration-interactive)
-    var(--transition-easing);
-  --transition-transform: var(--transition-duration-fast)
-    var(--transition-easing);
-  --opacity-disabled: 0.3;
-  --opacity-hover: 0.8;
-  --focus-outline-width: 2px;
-  --focus-outline-offset: 2px;
-
-  --auth-input-height: 42px;
-  --auth-input-height-desktop: 45px;
-  --auth-button-height: 44px;
-  --auth-nav-height: 49px;
-  --auth-nav-height-desktop: 51px;
-
-  --container-max-width: 1440px; 
-  --container-padding: 20px;
-  --section-padding-small: 48px;
-  --section-padding-medium: 80px;
-  --section-padding-large: 64px;
-  --catalog-button-min-width-tablet: 133px;
-  --catalog-button-min-width-desktop: 160px;
-}
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  min-height: 100%;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-ul,
-ol {
-  margin: 0;
-}
-
-ul,
-ol {
-  padding: 0;
-  list-style: none;
-}
-
-img,
-svg {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-body {
-  min-height: 100vh;
-  margin: 0;
-  background-color: #f3f3f3;
-  color: var(--color-text-main);
-  font-family: var(--font-family), sans-serif;
-  font-size: var(--font-size-regular);
-   font-weight: var(--font-weight-regular);
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  outline: none;
-  border: none;
-  box-shadow: none;
-}
-button:hover,
-button:focus {
-  outline: none;
-}
-
-button:disabled {
-  cursor: not-allowed;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-  display: block;
-}
-section {
-  max-width: var(--container-max-width);
-  padding: 64px 0 100px;
-  margin: 0 auto;
-}
-
-.container {
-  margin: 0 auto;
-  width: 100%;
-  max-width: var(--container-max-width);
-  padding: 0 128px;
-}
-
-.icon {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  flex-shrink: 0;
-  fill: currentColor;
-} */
-:root {
-  /* ===== Кольори (без змін) ===== */
-  --color-main: #fbfbfb;
-  --color-text-main: rgba(25, 26, 21, 0.5);
-  --color-border-bottom: rgba(25, 26, 21, 0.1);
-  --color-border: rgba(25, 26, 21, 0.2);
-  --color-text-container: rgba(251, 251, 251, 0.5);
-  --color-accent: #fc832c;
-  --color-accent-hover: #f37113;
-  --color-text: #191a15;
-  --color-decor-element: #54be96;
-  --color-white: #fff;
-  --color-element: #fbc75e;
-  --color-error: #ec383b;
-
-  --font-family: "Inter", sans-serif;
-
-  /* ===== Шрифти: фіксовані (дрібні, не потребують масштабу) ===== */
   --font-size-xs: 12px;
   --font-size-small: 14px;
   --font-size-regular: 16px;
   --font-size-logo: 17px;
 
-  /* ===== Шрифти: гумові (мін на 320px → макс на 1440px) ===== */
   --font-size-medium: clamp(18px, 1.2vw + 14px, 20px);
   --font-size-description: clamp(18px, 1.5vw + 13px, 24px);
   --font-size-card-title: clamp(20px, 0.8vw + 17px, 26px);
@@ -243,16 +53,15 @@ section {
   --letter-spacing-tight: -0.01em;
   --letter-spacing: -0.02em;
 
-  /* ===== Радіуси ===== */
-  --radius-small: 10px;
+  --radius-small: 12px;
   --radius-button: 8px;
-  --radius-container: 13px;
+  --radius-border: 14px;
+  --radius-container: 15px;
   --radius-medium: 20px;
   --radius-log-reg: 30px;
   --radius-round: 100px;
   --radius-large: 200px;
 
-  /* ===== Відступи: базові (фіксовані, малі) ===== */
   --space-1: 4px;
   --space-2: 8px;
   --space-2-5: 10px;
@@ -269,7 +78,6 @@ section {
   --space-11: 52px;
   --space-10: 64px;
 
-  /* ===== Відступи: гумові (великі, з макета) ===== */
   --space-12: clamp(64px, 12vw + 12px, 185px);
   --space-header: clamp(64px, 6vw + 24px, 130px);
   --space-header-nav: clamp(0px, 24vw, 345px);
@@ -277,18 +85,15 @@ section {
   --space-container-desktop: clamp(20px, 5vw + 4px, 128px);
   --space-loader: 96px;
 
-  /* ===== Контейнер ===== */
   --container-max-width: 1440px;
   --container-padding: clamp(16px, 8.9vw - 8px, 128px);
 
-  /* ===== Секції ===== */
   --section-padding-small: clamp(32px, 2vw + 24px, 48px);
   --section-padding-medium: clamp(48px, 4vw + 32px, 80px);
   --section-padding-large: clamp(40px, 2.5vw + 32px, 64px);
   --section-padding-top: clamp(40px, 2.5vw + 32px, 64px);
   --section-padding-bottom: clamp(56px, 4vw + 40px, 100px);
 
-  /* ===== Анімації ===== */
   --transition-duration-interactive: 250ms;
   --transition-duration-fast: 150ms;
   --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
@@ -301,7 +106,6 @@ section {
   --focus-outline-width: 2px;
   --focus-outline-offset: 2px;
 
-  /* ===== Auth ===== */
   --auth-input-height: 42px;
   --auth-input-height-desktop: 45px;
   --auth-button-height: 44px;
@@ -311,7 +115,6 @@ section {
   --catalog-button-min-width-desktop: 160px;
 }
 
-/* ===== Скидання ===== */
 *,
 *::before,
 *::after {
@@ -351,7 +154,6 @@ video {
   display: block;
 }
 
-/* ===== Body ===== */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -362,10 +164,10 @@ body {
   font-family: var(--font-family), sans-serif;
   font-size: var(--font-size-regular);
   font-weight: var(--font-weight-regular);
+  line-height: var(--line-height);
   overflow-wrap: break-word;
 }
 
-/* ===== Форми та кнопки ===== */
 button,
 input,
 select,
@@ -377,7 +179,7 @@ textarea {
 input,
 select,
 textarea {
-  font-size: max(16px, 1em); /* проти авто-зуму на iOS */
+  font-size: max(var(--font-size-regular), 1em);
 }
 
 button {
@@ -391,7 +193,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Фокус: прибрали outline: none, щоб працювала клавіатурна навігація */
 :focus-visible {
   outline: var(--focus-outline-width) solid var(--color-accent);
   outline-offset: var(--focus-outline-offset);
@@ -401,13 +202,11 @@ button:disabled {
   outline: none;
 }
 
-/* ===== Посилання ===== */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* ===== Секції та контейнер ===== */
 section {
   width: 100%;
   max-width: var(--container-max-width);
@@ -422,7 +221,6 @@ section {
   padding-inline: var(--container-padding);
 }
 
-/* ===== Іконки ===== */
 .icon {
   display: inline-block;
   width: 1em;
@@ -431,7 +229,6 @@ section {
   fill: currentColor;
 }
 
-/* ===== Доступність ===== */
 .visually-hidden {
   position: absolute;
   width: 1px;

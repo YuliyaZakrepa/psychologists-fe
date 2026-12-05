@@ -1,4 +1,3 @@
-// app/(public routes)/psychologists/page.tsx
 import { cookies } from "next/headers";
 import {
   dehydrate,

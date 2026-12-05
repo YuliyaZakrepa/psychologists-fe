@@ -26,24 +26,23 @@
   height: 44px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-large);
-  border: 1px solid var(--color-gray-light);
+  border: 1px solid var(--color-border);
   background-color: var(--color-white);
-  font-family: var(--font-family);
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-small);
   line-height: var(--line-height-button);
-  color: var(--color-main);
+  color: var(--color-text);
   cursor: pointer;
   transition: border-color var(--transition-interactive);
 }
 
 .button:hover,
 .button:active {
-  border-color: var(--color-green-hover);
-  background-color: var(--color-white);
+  border-color: var(--color-accent-hover);
+  background-color: transparent;
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--color-grey-green);
+  outline: 2px solid var(--color-accent-hover);
   outline-offset: 2px;
 }

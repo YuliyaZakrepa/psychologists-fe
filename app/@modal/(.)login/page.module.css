@@ -2,27 +2,22 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-
   gap: clamp(14px, 3vw, 20px);
-
   margin-bottom: clamp(24px, 5vw, 40px);
 }
 
 .title {
-  font-weight: 500;
-
+  font-weight: var(--font-weight-medium);
   font-size: clamp(28px, 6vw, 40px);
-  line-height: 120%;
-  letter-spacing: -0.02em;
-  color: #191a15;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-text);
 }
 
 .text {
-  font-weight: 400;
   font-size: clamp(14px, 2.2vw, 16px);
-  line-height: 125%;
   width: 100%;
   max-width: 420px;
-  color: rgba(25, 26, 21, 0.5);
+  color: var(--color-form);
   text-align: left;
 }

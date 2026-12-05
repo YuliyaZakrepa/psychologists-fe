@@ -1,23 +1,21 @@
 .backdrop {
   position: fixed;
-  inset: 0; /* Краще за top: 0; left: 0; width: 100vw — завжди накриває 100% вікна без зсувів */
+  inset: 0;
   z-index: 9999;
-  background-color: rgba(25, 26, 21, 0.6);
+  background-color: var(--color-modal);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px; /* Відступи від країв екрана на мобільних (320px+) */
-  overflow-y: auto; /* Дозволяє прокручувати високі модалки (наприклад, форму запису), якщо екран низький */
+  padding: var(--space-4);
+  overflow-y: auto;
 }
 
 .modal {
   position: relative;
-  /* Гумова ширина: 100% доступного місця, але не більше var(--modal-width, 565px) */
   width: 100%;
   max-width: var(--modal-width, 565px);
-  border-radius: 30px;
-  background-color: #fbfbfb;
-  /* Гумові відступи: 40px 24px на 320px -> 64px на десктопі */
+  border-radius: var(--radius-log-reg);
+  background-color: var(--color-main);
   padding: clamp(40px, 6vw, 64px) clamp(24px, 6vw, 64px);
   margin: auto;
 }
@@ -29,8 +27,8 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: var(--space-6-7);
+  height: var(--space-6-7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,7 +38,7 @@
 .icon {
   fill: none;
   stroke-width: 2.5px;
-  stroke: #191a15;
+  stroke: var(--color-text);
 }
 
 .closeButton:hover .icon,

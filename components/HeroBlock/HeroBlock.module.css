@@ -98,7 +98,7 @@
     align-items: center;
     max-width: 100vw;
     min-height: calc(100dvh - 88px);
-    padding: 48px 0 64px;
+    padding: var(--space-8) 0 var(--space-10);
   }
 
   .heroContainer {
@@ -188,7 +188,7 @@
     border-radius: var(--radius-container);
     width: 54px;
     height: 54px;
-    background: #fbfbfb;
+    background: var(--color-main);
   }
 
   .textContainer {

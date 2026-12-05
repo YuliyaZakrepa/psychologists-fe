@@ -1,7 +1,6 @@
 .form {
   display: flex;
   flex-direction: column;
-  /* Плавно масштабується від 14px на 320px до точних 18px макета */
   gap: clamp(14px, 2.5vw, 18px);
   width: 100%;
 }
@@ -12,22 +11,21 @@
 }
 
 .input {
-  border: 1px solid rgba(25, 26, 21, 0.1);
-  border-radius: 12px;
-  /* Плавно масштабується від 46px на 320px до точних 52px макета */
+  border: 1px solid var(--color-border-bottom);
+  border-radius: var(--radius-small);
   height: clamp(46px, 6vw, 52px);
   padding: clamp(12px, 2vw, 16px) clamp(14px, 2.5vw, 18px);
   width: 100%;
   font-size: clamp(14px, 2vw, 16px);
-  line-height: 125%;
+  line-height: var(--line-height);
   background-color: transparent;
-  color: #191a15;
+  color: var(--color-text);
   cursor: text;
 }
 
 .input::placeholder {
-  line-height: 125%;
-  color: #191a15;
+  line-height: var(--line-height);
+  color: var(--color-text);
 }
 
 .input:focus {
@@ -39,11 +37,11 @@
   position: absolute;
   top: calc(100% + 2px);
   left: clamp(14px, 2.5vw, 18px);
-  right: 12px;
+  right: var(--space-3);
   margin: 0;
   font-size: clamp(10px, 1.8vw, 12px);
   line-height: clamp(12px, 2vw, 14px);
-  color: #d93025;
+  color: var(--color-error);
   overflow-wrap: break-word;
 }
 
@@ -52,9 +50,9 @@
   margin-top: clamp(8px, 1.5vw, 12px);
   padding: clamp(14px, 2vw, 16px);
   border: none;
-  border-radius: 30px;
-  background: #fc832c;
-  color: #fff;
+  border-radius: var(--radius-log-reg);
+  background: var(--color-accent);
+  color: var(--color-white);
   font-size: clamp(15px, 2vw, 16px);
   cursor: pointer;
 }
@@ -97,7 +95,7 @@
 }
 
 .eyeIcon {
-  stroke: #191a15;
+  stroke: var(--color-text);
   fill: none;
 }
 
@@ -117,11 +115,11 @@
 
 .inputError,
 .inputError:focus {
-  border-color: #d93025;
+  border-color: var(--color-error);
 }
 
 .input:-webkit-autofill,
 .input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px #fbfbfb inset;
-  -webkit-text-fill-color: #191a15;
+  -webkit-box-shadow: 0 0 0 1000px var(--color-main) inset;
+  -webkit-text-fill-color: var(--color-text);
 }

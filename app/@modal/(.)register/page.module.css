@@ -7,19 +7,18 @@
 }
 
 .title {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: clamp(28px, 6vw, 40px);
-  line-height: 120%;
-  letter-spacing: -0.02em;
-  color: #191a15;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-text);
 }
 
 .text {
-  font-weight: 400;
   font-size: clamp(14px, 2.2vw, 16px);
-  line-height: 125%;
+  line-height: var(--line-height);
   width: 100%;
   max-width: 438px;
-  color: rgba(25, 26, 21, 0.5);
+  color: var(--color-form);
   text-align: left;
 }

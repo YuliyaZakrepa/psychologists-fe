@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import css from "./MobileMenu.module.css";
 import { useAuthStore } from "@/lib/store/authStore";
 import Icon from "../Icon/Icon";
+
 interface MobileMenuProps {
   onClose: () => void;
   onLogout: () => void;

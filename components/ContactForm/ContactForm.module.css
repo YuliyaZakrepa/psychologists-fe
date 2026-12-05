@@ -9,19 +9,18 @@
 
 .title {
   font-weight: 500;
-  /* Плавно росте від 26px на 320px до точних 40px макета */
   font-size: clamp(26px, 5.5vw, 40px);
-  line-height: 120%;
-  letter-spacing: -0.02em;
-  color: #191a15;
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing);
+  color: var(--color-text);
   margin-bottom: clamp(14px, 2.5vw, 20px);
 }
 
 .text {
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
   font-size: clamp(14px, 2.2vw, 16px);
-  line-height: 125%;
-  color: rgba(25, 26, 21, 0.5);
+  line-height: var(--line-height);
+  color: var(--color-form);
   margin-bottom: clamp(24px, 5vw, 40px);
   width: 100%;
   max-width: 100%;
@@ -30,12 +29,12 @@
 .doctor {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3-4);
   margin-bottom: clamp(24px, 5vw, 40px);
 }
 
 .avatar {
-  border-radius: 15px;
+  border-radius: var(--radius-container);
   width: 44px;
   height: 44px;
   flex-shrink: 0;
@@ -43,18 +42,18 @@
 }
 
 .doctorLabel {
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 133%;
-  color: #8a8a89;
-  margin-bottom: 4px;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-text);
+  color: var(--color-form-label);
+  margin-bottom: var(--space-1);
 }
 
 .doctorName {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   font-size: clamp(15px, 2.2vw, 16px);
-  line-height: 150%;
-  color: #191a15;
+  line-height: var(--line-height-button);
+  color: var(--color-text);
 }
 
 .form {
@@ -65,7 +64,6 @@
 
 .row {
   display: grid;
-  /* Гумова сітка: на 320px поля стають одне під одним, а коли вистачає місця — в 2 рівні колонки 1fr 1fr */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   gap: clamp(14px, 2vw, 8px);
 }
@@ -82,14 +80,14 @@
   height: clamp(46px, 6vw, 52px);
   padding: clamp(12px, 2vw, 16px) clamp(14px, 2.5vw, 18px);
   border: 1px solid rgba(25, 26, 21, 0.1);
-  border-radius: 12px;
+  border-radius: var(--radius-small);
   font: inherit;
   background-color: transparent;
   transition: border-color var(--transition-interactive);
 }
 
 .input[aria-invalid="true"] {
-  border-color: #e44848;
+  border-color: var(--color-error);
 }
 
 .textarea {
@@ -106,7 +104,7 @@
   margin: 0;
   font-size: clamp(10px, 1.8vw, 12px);
   line-height: clamp(12px, 2vw, 14px);
-  color: #e44848;
+  color: var(--color-error);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -123,8 +121,8 @@
 .textarea::placeholder,
 .input option {
   font-size: clamp(14px, 2vw, 16px);
-  line-height: 125%;
-  color: #191a15;
+  line-height: var(--line-height);
+  color: var(--color-main);
 }
 
 .submit {

@@ -10,7 +10,6 @@ import {
 import PsychologistDetailsCard from "@/components/PsychologistDetailsCard/PsychologistDetailsCard";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/store/seo";
-import css from "./page.module.css";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -37,7 +36,7 @@ export default async function CardDetails({ params }: Props) {
     queryFn: async () => (await getPsychologistById(id)).data,
   });
   return (
-    <section className={`section ${css.pageSection}`}>
+    <section className="section">
       <div className="container">
         <HydrationBoundary state={dehydrate(queryClient)}>
           <PsychologistDetailsCard />
