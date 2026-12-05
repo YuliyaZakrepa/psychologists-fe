@@ -122,7 +122,7 @@
 .input option {
   font-size: clamp(14px, 2vw, 16px);
   line-height: var(--line-height);
-  color: var(--color-main);
+  color: var(--color-text);
 }
 
 .submit {

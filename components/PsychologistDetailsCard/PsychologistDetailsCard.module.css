@@ -116,7 +116,7 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height);
   letter-spacing: var(--letter-spacing-tight);
-  color: var(--color-text);
+  color: var(--color-main);
   --width-button: 100%;
 }
 
@@ -228,7 +228,6 @@
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height);
     letter-spacing: var(--letter-spacing-tight);
-    color: var(--color-main);
     --width-button: 227px;
     height: 48px;
   }
