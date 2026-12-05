@@ -1,110 +1,117 @@
-# TravelTrucks
-### Landing page
 
+# Psychologists
 ![Landing page](docs/home.png)
 
-TravelTrucks is a camper rental web application. Users can browse a catalog of campers, filter them by location, camper form, engine and transmission, view detailed information with a photo gallery and reviews, and send a booking request.
+### Find and book a psychologist online
 
-**Live demo:** (https://travel-trucks-eight-teal.vercel.app/) <br>
-**Repository:** (https://github.com/YuliyaZakrepa/travel-trucks) <br>
+Frontend of a web service for finding qualified psychologists in Ukraine. Users can browse and filter specialists, read about their experience and approach, register and log in, save favorites, and send an appointment request by choosing a convenient time.
+
+**Live demo:** [psychologists-fe-sigma.vercel.app](https://psychologists-fe-sigma.vercel.app/)
+
+---
 
 ## Features
 
-- **Landing page** with a full-screen hero block and a call-to-action button to the catalog.
-- **Catalog** of campers with server-side filtering by location, camper form, engine type and transmission, plus a "Load more" option.
-- **Camper details page** with a photo gallery, price, rating, location, description, vehicle features and specifications.
-- **Reviews** section for each camper.
-- **Booking form** with validation (Formik) and a success/error toast notification after sending the request to the backend.
-- **Loading, error and empty states** for all data requests.
-- **404 page** for non-existing routes and campers.
-- **SEO:** unified metadata through a `buildMetadata` helper, Open Graph and Twitter cards, canonical URLs, dynamic metadata for every camper page, favicon.
-- **Accessible UI:** semantic markup, `aria-hidden` for decorative icons, visible focus states.
+- **Landing page** with a hero block and a call-to-action leading to the catalog.
+- **Catalog of psychologists** (`/psychologists`) with a filter panel, a "Load more" option, and loading, error and empty states.
+- **Psychologist details card** with information about the specialist's experience and approach.
+- **Appointment request:** a contact form with time selection (`TimeSelect`) sent to the backend.
+- **Registration and login** (`/register`, `/login`) displayed in a modal window via a parallel route (`@modal`).
+- **Favorites** (`/favorites`) — a private page available to authorized users only; psychologists can be added to or removed from the list.
+- **Current user session** loaded through the `users/current` endpoint.
+- **Responsive layout:** fluid design from 320px to 1440px with a mobile menu.
+- **SEO:** page metadata, Open Graph and Twitter cards, favicon.
+- **Custom pages** for errors, loading and 404.
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org/) (App Router) and React
+- [Next.js](https://nextjs.org/) (App Router, route groups, parallel routes, route handlers) and React
 - TypeScript
-- [TanStack Query](https://tanstack.com/query) for data fetching and caching
-- [Axios](https://axios-http.com/) for HTTP requests
-- [Formik](https://formik.org/) (with Yup validation) for forms
-- [react-hot-toast](https://react-hot-toast.com/) for notifications
-- [react-loader-spinner](https://mhnpd.github.io/react-loader-spinner/) for loaders
-- [Swiper](https://swiperjs.com/) for the photo slider and gallery
-- [Raty](https://github.com/wbotelhos/raty) (`raty-js`) for interactive star ratings
-- CSS Modules with global design tokens (CSS variables)
+- CSS Modules and global styles
+- [Raty](https://github.com/wbotelhos/raty) for star ratings
 - ESLint and Prettier
+- Deployment on [Vercel](https://vercel.com/); a separate REST backend is deployed on Render
+
+## Architecture
+
+The browser talks to the app's own route handlers in `app/api/*`, which forward requests to the external backend (`BACKEND_URL`). Access to private pages such as favorites is controlled with `proxy.ts`.
+
+| Route handler            | Purpose                                  |
+| ------------------------ | ---------------------------------------- |
+| `app/api/auth`           | registration, login, logout, session     |
+| `app/api/users/current`  | data of the current user                 |
+| `app/api/psychologists`  | list and details of psychologists        |
+| `app/api/favorites`      | favorite psychologists of the user       |
+| `app/api/appointments`   | appointment requests                     |
 
 ## Project Structure
 
 ```
-app/                  # routes, layouts, metadata
-├── layout.tsx        # global layout and metadata
-├── page.tsx          # landing page
-├── catalog/
-│   ├── page.tsx      # catalog
-│   └── [id]/page.tsx # camper details
-├── loading.tsx       # global loading state
-├── error.tsx         # error boundary
-└── not-found.tsx     # 404 page
-components/           # reusable UI components (Button, Icon, CamperCard, Gallery, Reviews, ContactForm, ...)
-lib/
-├── api/              # API requests (campers, filters, reviews, bookings)
-└── store/seo.ts      # site constants and buildMetadata helper
-types/                # TypeScript types
-public/               # static assets, SVG sprite, Open Graph image
+app/
+├── (public routes)/
+│   ├── login/              # login page
+│   ├── register/           # registration page
+│   └── psychologists/      # catalog of psychologists
+├── (private routes)/
+│   └── favorites/          # favorites (authorized users only)
+├── @modal/                 # parallel route for modal windows
+├── api/
+│   ├── appointments/
+│   ├── auth/
+│   ├── favorites/
+│   ├── psychologists/
+│   └── users/current/
+├── layout.tsx              # global layout and metadata
+├── page.tsx                # landing page
+├── error.tsx               # error boundary
+├── loading.tsx             # loading state
+├── not-found.tsx           # 404 page
+├── globals.css             # global styles
+└── icon.svg                # favicon
+components/
+├── Button, Icon, Loader, Modal
+├── Header, MobileMenu, HeroBlock
+├── CatalogClient, FilterPanel, PsychologistCard, PsychologistDetailsCard
+├── FavoritesClient
+├── ContactForm, TimeSelect
+├── LoginForm, RegisterForm
+├── EmptyState, ErrorMessage
+└── providers/              # app-level providers
+lib/                        # API clients and helpers
+types/                      # TypeScript types
+public/                     # static assets
+proxy.ts                    # route protection / request proxy
+raty.d.ts                   # type declarations for raty-js
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 20.9 or later
-- npm (comes with Node.js)
+- Node.js (LTS)
+- npm
 
 ### Installation
 
 ```bash
-git clone git@github.com:YuliyaZakrepa/travel-trucks.git
-cd travel-trucks
+git clone https://github.com/YuliyaZakrepa/psychologists-fe.git
+cd psychologists-fe
 npm install
 ```
 
-### Environment variables
-
-Create a `.env` file in the project root (see `.env.example`):
-
-### Run
+### Scripts
 
 ```bash
 npm run dev      # development server at http://localhost:3000
 npm run build    # production build
 npm run start    # run the production build
 npm run lint     # lint the code
-npm run format   # format the code with Prettier
 ```
-
-## API
-
-The app communicates with a REST backend:
-
-| Method | Endpoint                          | Description                  |
-| ------ | --------------------------------- | ---------------------------- |
-| GET    | `/campers`                        | List of campers with filters |
-| GET    | `/campers/filters`                | Available filter options     |
-| GET    | `/campers/:id`                    | Camper details               |
-| GET    | `/campers/:id/reviews`            | Camper reviews               |
-| POST   | `/campers/:id/booking-requests`   | Send a booking request       |
-
-## Code Quality
-
-- **DRY:** shared logic is extracted into reusable pieces: `Icon`, `Button`, `buildMetadata`, form field components.
-- **Design tokens:** colors, spacing, radii and typography are defined as CSS variables in `globals.css`.
-- **Formatting:** Prettier with format-on-save and `npm run format:check`.
 
 ## Deployment
 
-The project is deployed on [Vercel](https://vercel.com/). Set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_APP_URL` in the project environment variables.
+The project is deployed on Vercel. To deploy your own copy, import the repository into Vercel, add `BACKEND_URL` and `NEXT_PUBLIC_APP_URL` (set to `https://<your-domain>/api`) in the project environment variables, and deploy.
 
 ## Author
 
-Yuliya Zakrepa — [GitHub](https://github.com/YuliyaZakrepa))
+Yuliya Zakrepa — [GitHub](https://github.com/YuliyaZakrepa)
