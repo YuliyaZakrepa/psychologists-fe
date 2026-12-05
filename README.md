@@ -28,7 +28,6 @@ Frontend of a web service for finding qualified psychologists in Ukraine. Users 
 - [Next.js](https://nextjs.org/) (App Router, route groups, parallel routes, route handlers) and React
 - TypeScript
 - CSS Modules and global styles
-- [Raty](https://github.com/wbotelhos/raty) for star ratings
 - ESLint and Prettier
 - Deployment on [Vercel](https://vercel.com/); a separate REST backend is deployed on Render
 
